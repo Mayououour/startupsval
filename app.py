@@ -249,8 +249,8 @@ else:
 st.session_state["peer_research_rows"] = edited_records
         if st.button("Evaluate peer set", type="primary", use_container_width=True):
             target = st.session_state.get("peer_target_profile", {})
-            benchmark = evaluate_peer_records(target, edited.to_dict(orient="records"))
-            st.session_state["peer_benchmark"] = benchmark
+benchmark = evaluate_peer_records(target, edited_records)
+st.session_state["peer_benchmark"] = benchmark
 
     benchmark = st.session_state.get("peer_benchmark")
     if benchmark:
