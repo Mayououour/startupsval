@@ -241,8 +241,12 @@ elif page == "Market intelligence":
             },
             num_rows="dynamic", use_container_width=True, hide_index=True, key="peer_research_editor"
         )
-        st.session_state["peer_research_rows"] = edited.to_dict(orient="records")
+if isinstance(edited, pd.DataFrame):
+    edited_records = edited.to_dict(orient="records")
+else:
+    edited_records = edited if isinstance(edited, list) else []
 
+st.session_state["peer_research_rows"] = edited_records
         if st.button("Evaluate peer set", type="primary", use_container_width=True):
             target = st.session_state.get("peer_target_profile", {})
             benchmark = evaluate_peer_records(target, edited.to_dict(orient="records"))
