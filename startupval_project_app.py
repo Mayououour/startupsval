@@ -203,3 +203,5 @@ with st.expander("About StartupVal"):
     st.write("StartupVal combines AI-assisted startup assessment with deterministic financial calculations. The AI layer classifies the business and recommends methods; the Python valuation engine performs the calculations using the inputs supplied by the user.")
     st.markdown("**Current prototype limitations**")
     st.write("• Comparable-company multiples must be supplied by the user; they are not automatically researched or verified.\n• AI-identified metrics such as ARR, CAC, LTV and churn are informational prompts and are not currently inputs to the valuation formulas.\n• Valuations are indicative and sensitive to assumptions.")
+
+streamlit run app.py
